@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lập Bảng lương - HRM</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="src/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- Navbar pill-style -->
+<div class="container-fluid px-4 my-4">
+    <nav class="navbar-custom">
+        <ul class="nav-pills-custom">
+            <li><a class="nav-link" href="index.html"><i class="bi bi-house-door"></i> Trang chủ</a></li>
+            <li><a class="nav-link" href="employees.html" data-testid="nav-employees"><i class="bi bi-people"></i> Nhân viên</a></li>
+            <li><a class="nav-link active" href="payroll.html" data-testid="nav-payroll"><i class="bi bi-cash-coin"></i> Bảng lương</a></li>
+        </ul>
+    </nav>
+</div>
+
+<div class="container-fluid px-4 my-4">
+
+    <!-- Page header -->
+    <div class="mb-4">
+
+        <h2 class="page-title">Lập bảng lương</h2>
+        <p class="page-subtitle">Tạo bảng lương theo tháng, nhập ngày công, tăng ca, thưởng, khấu trừ, tạm ứng và khóa bảng lương sau khi chốt.</p>
+    </div>
+
+    <!-- Thông báo -->
+    <div class="alert alert-info d-none mb-3" id="payroll-message" data-testid="payroll-message"></div>
+
+    <!-- Chọn kỳ lương -->
+    <div class="panel-card mb-4">
+        <h5 class="panel-card-title">Chọn kỳ lương</h5>
+        <div class="row align-items-end g-3">
+            <div class="col-auto">
+                <label for="payroll-month-select" class="form-label">Tháng</label>
+                <select class="form-select" id="payroll-month-select" data-testid="payroll-month-select" style="width: 120px;">
+                    <option value="1">Tháng 1</option>
+                    <option value="2">Tháng 2</option>
+                    <option value="3">Tháng 3</option>
+                    <option value="4">Tháng 4</option>
+                    <option value="5">Tháng 5</option>
+                    <option value="6">Tháng 6</option>
+                    <option value="7" selected>Tháng 7</option>
+                    <option value="8">Tháng 8</option>
+                    <option value="9">Tháng 9</option>
+                    <option value="10">Tháng 10</option>
+                    <option value="11">Tháng 11</option>
+                    <option value="12">Tháng 12</option>
+                </select>
+            </div>
+            <div class="col-auto">
+                <label for="payroll-year-input" class="form-label">Năm</label>
+                <input type="number" class="form-control text-center" id="payroll-year-input" data-testid="payroll-year-input" value="2026" style="width: 100px;">
+            </div>
+            <div class="col-auto d-flex gap-2">
+                <button class="btn btn-primary" id="create-payroll-button" data-testid="create-payroll-button">
+                    <i class="bi bi-file-earmark-plus me-1"></i>Tạo bảng lương
+                </button>
+                <button class="btn btn-outline-secondary" id="load-payroll-button" data-testid="load-payroll-button">
+                    <i class="bi bi-cloud-arrow-down me-1"></i>Tải bảng lương
+                </button>
+            </div>
+        </div>
+
+        <!-- Trạng thái và tổng quỹ lương (inline) -->
+        <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+            <div>
+                <span class="text-muted small">Trạng thái: </span>
+                <span class="badge badge-draft" id="payroll-status" data-testid="payroll-status">—</span>
+            </div>
+            <div>
+                <span class="text-muted small">Tổng quỹ lương: </span>
+                <span class="fw-bold fs-5 text-success text-money" id="total-net-salary" data-testid="total-net-salary">0 ₫</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trạng thái trống -->
+    <div class="panel-card py-5 text-center" id="payroll-empty-state">
+        <div class="my-3">
+            <i class="bi bi-journal-x text-muted" style="font-size: 3.5rem;"></i>
+        </div>
+        <h5 class="text-muted">Chưa chọn bảng lương</h5>
+        <p class="text-secondary small max-width-500 mx-auto">Vui lòng cấu hình tháng và năm ở trên, sau đó nhấn <strong>Tạo bảng lương</strong> hoặc <strong>Tải bảng lương</strong>.</p>
+    </div>
+
+    <!-- Chi tiết bảng lương -->
+    <div class="d-none" id="payroll-details-container">
+        <div class="panel-card p-0 overflow-hidden mb-4">
+            <div class="d-flex justify-content-between align-items-center px-4 py-3">
+                <h5 class="panel-card-title mb-0" id="payroll-title-display">Chi tiết bảng lương</h5>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-primary btn-sm px-3" id="save-payroll-button" data-testid="save-payroll-button">
+                        <i class="bi bi-floppy me-1"></i>Lưu bảng lương
+                    </button>
+                    <button class="btn btn-danger btn-sm px-3" id="lock-payroll-button" data-testid="lock-payroll-button">
+                        <i class="bi bi-lock-fill me-1"></i>Khóa bảng lương
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-responsive-custom">
+                <table class="table mb-0 align-middle text-nowrap">
+                    <thead>
+                        <tr>
+                            <th class="ps-4">Mã NV</th>
+                            <th>Họ tên</th>
+                            <th>Phòng ban</th>
+                            <th>Chức vụ</th>
+                            <th class="text-end">Lương CB</th>
+                            <th class="text-center">Hệ số</th>
+                            <th>Công</th>
+                            <th>OT</th>
+                            <th class="text-end">Phụ cấp</th>
+                            <th>Thưởng</th>
+                            <th>Khấu trừ</th>
+                            <th>Tạm ứng</th>
+                            <th class="text-end">Tổng TN</th>
+                            <th class="text-end">BH</th>
+                            <th class="text-end">Thuế</th>
+                            <th class="text-end pe-4 text-success">Thực nhận</th>
+                        </tr>
+                    </thead>
+                    <tbody id="payroll-table-body" data-testid="payroll-table-body">
+                        <!-- Render động qua JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script type="module" src="src/js/payrollPage.js"></script>
+
+</body>
+</html>

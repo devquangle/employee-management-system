@@ -1,0 +1,458 @@
+/* ============================================================
+   DESIGN SYSTEM — HRM Salary Management App
+   Phong cách: Clean, nhẹ nhàng, chuyên nghiệp
+   ============================================================ */
+
+/* --- Google Font đã import trong HTML --- */
+
+:root {
+    --primary: #2563eb;
+    --primary-light: #dbeafe;
+    --primary-dark: #1d4ed8;
+    --success: #16a34a;
+    --success-light: #dcfce7;
+    --danger: #dc2626;
+    --danger-light: #fee2e2;
+    --warning: #d97706;
+    --warning-light: #fef3c7;
+    --gray-50: #f8fafc;
+    --gray-100: #f1f5f9;
+    --gray-200: #e2e8f0;
+    --gray-300: #cbd5e1;
+    --gray-400: #94a3b8;
+    --gray-500: #64748b;
+    --gray-600: #475569;
+    --gray-700: #334155;
+    --gray-800: #1e293b;
+    --gray-900: #0f172a;
+    --card-shadow: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+    --card-shadow-hover: 0 4px 12px rgba(0,0,0,.08);
+    --radius: 14px;
+    --radius-sm: 8px;
+}
+
+/* ── Global ─────────────────────────────── */
+body {
+    background: linear-gradient(160deg, #eef2f7 0%, #dfe6ee 100%);
+    color: var(--gray-900);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: .92rem;
+    min-height: 100vh;
+}
+
+a { text-decoration: none; }
+
+/* ── Navbar (pill‑style) ─────────────────── */
+.navbar-custom {
+    background: transparent;
+    padding: 18px 0 8px;
+}
+
+.nav-pills-custom {
+    display: flex;
+    gap: 6px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-pills-custom .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 20px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: .88rem;
+    color: var(--gray-600);
+    background: #fff;
+    border: 1px solid var(--gray-200);
+    transition: all .2s ease;
+}
+
+.nav-pills-custom .nav-link:hover {
+    color: var(--primary);
+    border-color: var(--primary-light);
+    background: var(--primary-light);
+}
+
+.nav-pills-custom .nav-link.active {
+    color: #fff;
+    background: var(--primary);
+    border-color: var(--primary);
+    box-shadow: 0 2px 8px rgba(37,99,235,.30);
+}
+
+/* ── Page header ─────────────────────────── */
+.page-label {
+    color: var(--primary);
+    font-weight: 700;
+    font-size: .78rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+}
+
+.page-title {
+    font-weight: 800;
+    font-size: 1.65rem;
+    color: var(--gray-900);
+    margin-bottom: 2px;
+}
+
+.page-subtitle {
+    color: var(--gray-500);
+    font-size: .88rem;
+    margin-bottom: 0;
+}
+
+/* ── Panel cards ─────────────────────────── */
+.panel-card {
+    background: #fff;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius);
+    box-shadow: var(--card-shadow);
+    padding: 24px;
+    transition: box-shadow .25s ease;
+}
+
+.panel-card:hover {
+    box-shadow: var(--card-shadow-hover);
+}
+
+.panel-card-title {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--gray-800);
+    margin-bottom: 16px;
+}
+
+/* ── Form styling ────────────────────────── */
+.form-label {
+    font-weight: 600;
+    color: var(--gray-600);
+    font-size: .82rem;
+    margin-bottom: 4px;
+}
+
+.form-control, .form-select {
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--gray-300);
+    font-size: .9rem;
+    padding: 8px 12px;
+    transition: border-color .15s, box-shadow .15s;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+}
+
+.form-control::placeholder {
+    color: var(--gray-400);
+    font-size: .85rem;
+}
+
+.form-control.is-invalid {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 3px rgba(220,38,38,.10);
+}
+
+/* ── Buttons ─────────────────────────────── */
+.btn {
+    font-weight: 600;
+    font-size: .88rem;
+    border-radius: var(--radius-sm);
+    transition: all .2s ease;
+}
+
+.btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+.btn-primary:hover {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+.btn-success {
+    background: var(--success);
+    border-color: var(--success);
+}
+
+.btn-danger {
+    background: var(--danger);
+    border-color: var(--danger);
+}
+
+.btn-outline-secondary {
+    color: var(--gray-600);
+    border-color: var(--gray-300);
+}
+.btn-outline-secondary:hover {
+    background: var(--gray-100);
+    color: var(--gray-800);
+}
+
+/* ── Status badges ───────────────────────── */
+.badge-active {
+    background: var(--success-light);
+    color: #166534;
+    font-weight: 600;
+    font-size: .75rem;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid #bbf7d0;
+    display: inline-block;
+}
+
+.badge-inactive {
+    background: var(--danger-light);
+    color: #991b1b;
+    font-weight: 600;
+    font-size: .75rem;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid #fecaca;
+    display: inline-block;
+}
+
+.badge-draft {
+    background: var(--warning-light);
+    color: #92400e;
+    font-weight: 700;
+    font-size: .75rem;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid #fde68a;
+    display: inline-block;
+}
+
+.badge-locked {
+    background: var(--gray-100);
+    color: var(--gray-700);
+    font-weight: 700;
+    font-size: .75rem;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--gray-300);
+    display: inline-block;
+}
+
+/* ── Table ───────────────────────────────── */
+.table {
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background: var(--gray-50);
+    color: var(--gray-500);
+    font-weight: 700;
+    font-size: .78rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    padding: 10px 14px;
+    border-bottom: 2px solid var(--gray-200);
+    white-space: nowrap;
+}
+
+.table tbody td {
+    padding: 11px 14px;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--gray-100);
+    font-size: .88rem;
+}
+
+.table tbody tr {
+    transition: background .15s;
+}
+
+.table tbody tr:hover {
+    background: #f0f5ff;
+}
+
+.table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ── Table action buttons ────────────────── */
+.btn-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .75rem;
+    font-weight: 600;
+    padding: 4px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all .15s ease;
+    border: none;
+}
+
+.btn-edit {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+.btn-edit:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+.btn-deactivate {
+    background: var(--danger-light);
+    color: var(--danger);
+}
+.btn-deactivate:hover {
+    background: var(--danger);
+    color: #fff;
+}
+
+.btn-activate {
+    background: var(--success-light);
+    color: var(--success);
+}
+.btn-activate:hover {
+    background: var(--success);
+    color: #fff;
+}
+
+/* ── Payroll input cells ─────────────────── */
+.payroll-input {
+    width: 76px;
+    text-align: right;
+    padding: 5px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--gray-300);
+    font-size: .85rem;
+    font-weight: 500;
+    transition: border-color .15s, box-shadow .15s;
+}
+
+.payroll-input:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+}
+
+.payroll-input:disabled {
+    background: var(--gray-100);
+    border-color: var(--gray-200);
+    color: var(--gray-500);
+    cursor: not-allowed;
+}
+
+.payroll-input.is-invalid {
+    border-color: var(--danger);
+}
+
+/* ── Money typography ────────────────────── */
+.text-money {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    font-size: .85rem;
+}
+
+/* ── Scrollable table wrapper ────────────── */
+.table-responsive-custom {
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+/* ── Alert message box ───────────────────── */
+.alert {
+    border-radius: var(--radius-sm);
+    font-size: .88rem;
+    font-weight: 500;
+    padding: 10px 16px;
+}
+
+/* ── Index page (landing) ────────────────── */
+.landing-hero {
+    padding: 80px 0 60px;
+    text-align: center;
+}
+
+.landing-hero h1 {
+    font-weight: 800;
+    font-size: 2.1rem;
+    color: var(--gray-900);
+    margin-bottom: 8px;
+}
+
+.landing-hero .lead {
+    color: var(--gray-500);
+    font-size: 1rem;
+    max-width: 500px;
+    margin: 0 auto 40px;
+}
+
+.landing-card {
+    background: #fff;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius);
+    box-shadow: var(--card-shadow);
+    padding: 32px 28px;
+    text-align: left;
+    transition: all .25s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.landing-card:hover {
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-4px);
+    border-color: var(--primary-light);
+}
+
+.landing-card .icon-wrap {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    font-size: 1.4rem;
+}
+
+.landing-card .icon-wrap.blue {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.landing-card .icon-wrap.green {
+    background: var(--success-light);
+    color: var(--success);
+}
+
+.landing-card h4 {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+    color: var(--gray-900);
+}
+
+.landing-card p {
+    font-size: .88rem;
+    color: var(--gray-500);
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.landing-card .btn {
+    font-size: .85rem;
+    padding: 10px 20px;
+}
+
+/* ── Utility ─────────────────────────────── */
+.max-width-500 { max-width: 500px; }
+
+/* ── Responsive tweaks ───────────────────── */
+@media (max-width: 768px) {
+    .page-title { font-size: 1.3rem; }
+    .panel-card { padding: 16px; }
+    .payroll-input { width: 65px; font-size: .8rem; }
+}
