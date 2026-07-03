@@ -292,9 +292,18 @@ async function handleLockPayroll() {
     if (!currentPayroll) return;
     hideMessage();
 
-    if (!confirm('Bạn có chắc chắn muốn khóa bảng lương này? Sau khi đã khóa sẽ không thể chỉnh sửa dữ liệu.')) {
-        return;
-    }
+    const result = await Swal.fire({
+        title: 'Xác nhận khóa bảng lương',
+        text: 'Bạn có chắc chắn muốn khóa bảng lương này? Sau khi đã khóa sẽ không thể chỉnh sửa dữ liệu.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Khóa',
+        cancelButtonText: 'Hủy'
+    });
+
+    if (!result.isConfirmed) return;
 
     const invalidInputs = payrollTableBody.querySelectorAll('.is-invalid');
     if (invalidInputs.length > 0) {
@@ -314,9 +323,19 @@ async function handleLockPayroll() {
 }
 
 function showMessage(msg, type = 'info') {
-    payrollMessage.textContent = msg;
-    payrollMessage.className = `alert alert-${type} mb-3`;
-    payrollMessage.classList.remove('d-none');
+    let iconType = 'info';
+    if (type === 'danger') iconType = 'error';
+    if (type === 'success') iconType = 'success';
+    if (type === 'warning') iconType = 'warning';
+
+    Swal.fire({
+        icon: iconType,
+        text: msg,
+        timer: type === 'success' ? 3000 : undefined,
+        showConfirmButton: type !== 'success',
+        toast: type === 'success',
+        position: type === 'success' ? 'top-end' : 'center'
+    });
 }
 
 function hideMessage() {

@@ -242,9 +242,19 @@ async function handleToggleStatus(e) {
     if (!emp) return;
 
     const actionText = newStatus === 'inactive' ? 'ngừng hoạt động' : 'kích hoạt lại';
-    if (!confirm(`Bạn có chắc chắn muốn ${actionText} nhân viên ${emp.fullName} không?`)) {
-        return;
-    }
+    
+    const result = await Swal.fire({
+        title: 'Xác nhận',
+        text: `Bạn có chắc chắn muốn ${actionText} nhân viên ${emp.fullName} không?`,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Đồng ý',
+        cancelButtonText: 'Hủy'
+    });
+
+    if (!result.isConfirmed) return;
 
     try {
         if (newStatus === 'inactive') {
@@ -261,16 +271,26 @@ async function handleToggleStatus(e) {
 }
 
 /**
- * Hiển thị thông báo chung vào thẻ employee-message
+ * Hiển thị thông báo chung (SweetAlert2)
  */
 function showGlobalMessage(msg, type = 'info') {
-    employeeMessage.textContent = msg;
-    employeeMessage.className = `alert alert-${type} mb-3`;
-    employeeMessage.classList.remove('d-none');
+    let iconType = 'info';
+    if (type === 'danger') iconType = 'error';
+    if (type === 'success') iconType = 'success';
+    if (type === 'warning') iconType = 'warning';
+
+    Swal.fire({
+        icon: iconType,
+        text: msg,
+        timer: type === 'success' ? 3000 : undefined,
+        showConfirmButton: type !== 'success',
+        toast: type === 'success',
+        position: type === 'success' ? 'top-end' : 'center'
+    });
 }
 
 /**
- * Ẩn thông báo chung
+ * Ẩn thông báo chung (không cần nữa với Swal)
  */
 function hideGlobalMessage() {
     employeeMessage.classList.add('d-none');

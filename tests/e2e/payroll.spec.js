@@ -77,7 +77,7 @@ test.describe.serial('E2E - Quản lý Bảng lương', () => {
         await page.waitForTimeout(1000);
 
         // Kiểm tra thông báo lỗi
-        const msg = page.locator('#payroll-message');
+        const msg = page.locator('.swal2-container');
         await expect(msg).toBeVisible();
         await expect(msg).toContainText('đã tồn tại');
     });
@@ -160,11 +160,6 @@ test.describe.serial('E2E - Quản lý Bảng lương', () => {
     //  E2E13: Khóa bảng lương thành công
     // ────────────────────────────────────────────
     test('E2E13 - Khóa bảng lương thành công', async ({ page }) => {
-        // Tự động accept confirm dialog
-        page.on('dialog', async dialog => {
-            await dialog.accept();
-        });
-
         // Tải bảng lương
         await page.selectOption('#payroll-month-select', '12');
         await page.fill('#payroll-year-input', '2099');
@@ -173,6 +168,11 @@ test.describe.serial('E2E - Quản lý Bảng lương', () => {
 
         // Bấm khóa bảng lương
         await page.click('#lock-payroll-button');
+        
+        // Đợi SweetAlert2 hiện lên và bấm Khóa
+        await page.waitForSelector('.swal2-confirm');
+        await page.click('.swal2-confirm');
+        
         await page.waitForTimeout(1000);
 
         // Trạng thái phải chuyển thành LOCKED

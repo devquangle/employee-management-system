@@ -62,9 +62,12 @@ test.describe.serial('E2E - Quản lý Nhân viên', () => {
         await page.waitForTimeout(500);
 
         // Kiểm tra thông báo thành công
-        const msg = page.locator('#employee-message');
+        const msg = page.locator('.swal2-container');
         await expect(msg).toBeVisible();
         await expect(msg).toContainText('thành công');
+
+        // Đóng thông báo (nếu có, đối với success toast thì nó tự biến mất nhưng có thể click ngoài, hoặc đợi một chút)
+        // Vì toast của Swal có class khác nên để an toàn, không click hoặc chờ
 
         // Kiểm tra nhân viên mới xuất hiện trong bảng
         const newRow = page.locator('[data-testid="employee-row-NV999"]');
@@ -87,7 +90,7 @@ test.describe.serial('E2E - Quản lý Nhân viên', () => {
         await page.click('#save-employee-button');
 
         // Kiểm tra hiển thị lỗi
-        const msg = page.locator('#employee-message');
+        const msg = page.locator('.swal2-container');
         await expect(msg).toBeVisible();
         await expect(msg).toContainText('không hợp lệ');
     });
@@ -136,13 +139,12 @@ test.describe.serial('E2E - Quản lý Nhân viên', () => {
     //  E2E06: Ngừng hoạt động nhân viên
     // ────────────────────────────────────────────
     test('E2E06 - Ngừng hoạt động nhân viên thành công', async ({ page }) => {
-        // Tự động accept hộp thoại confirm
-        page.on('dialog', async dialog => {
-            await dialog.accept();
-        });
-
         // Bấm nút ngừng hoạt động
         await page.click('[data-testid="btn-deactivate-NV999"]');
+
+        // Đợi SweetAlert2 hiện lên và bấm Đồng ý
+        await page.waitForSelector('.swal2-confirm');
+        await page.click('.swal2-confirm');
 
         // Chờ API cập nhật
         await page.waitForTimeout(500);
